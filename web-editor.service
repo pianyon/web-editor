@@ -1,0 +1,17 @@
+# systemdのユーザーサービスのひな形。@…@ の置き換え方は README.md を参照
+[Unit]
+Description=Script Editor
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+WorkingDirectory=@APP@
+Environment="WEB_EDITOR_ROOT=@ROOT@"
+# nvm などの node は systemd の PATH にないため、絶対パスで指定する
+ExecStart="@NODE@" server/main.ts
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

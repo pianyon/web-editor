@@ -1,0 +1,41 @@
+{
+  "name": "web-editor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite",
+    "symbols": "python3 -I tools/gen_py_symbols.py && node tools/gen_node_symbols.mjs",
+    "build": "tsc --noEmit && vite build",
+    "start": "node server/main.ts",
+    "password": "node server/set-password.ts",
+    "test": "node --test test/*.test.ts",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@codemirror/autocomplete": "^6.20.4",
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/lang-javascript": "^6.2.5",
+    "@codemirror/lang-python": "^6.2.1",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/language-data": "^6.5.2",
+    "@codemirror/lint": "^6.9.8",
+    "@codemirror/search": "^6.7.3",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.5",
+    "@lezer/highlight": "^1.2.5",
+    "@wasm-fmt/ruff_fmt": "^0.17.7",
+    "codemirror": "^6.0.2",
+    "idb-keyval": "^6.3.0",
+    "prettier": "^3.10.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}
