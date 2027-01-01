@@ -164,3 +164,7 @@ npx playwright install chromium    # 初回だけ
 npm run build && npm run e2e       # ブラウザ操作。導入済みのChromiumを使うなら CHROMIUM_PATH を指定
 npm run symbols                    # 補完データの再生成（要Python 3。Python / Nodeを更新したとき）
 ```
+
+## ライセンス
+
+[MIT License](LICENSE)
