@@ -22,7 +22,6 @@ test("ルートは引数、環境変数、既定値の順に決まる", () => {
 		"/srv/code",
 	);
 	assert.equal(loadConfig({ WEB_EDITOR_ROOT: "" }).root, join(home, "script"));
-	assert.equal(loadConfig({ WEB_EDITOR_LISTEN: "8526" }).listen, "8526");
 	assert.equal(displayPath(join(home, "work")), "~/work");
 	assert.equal(displayPath(`${home}-other`), `${home}-other`);
 });

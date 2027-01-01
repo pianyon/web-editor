@@ -35,7 +35,6 @@ const test = base.extend<{ root: string; url: string }>({
 			root,
 			dataDir: join(root, "../data"),
 			distDir: resolve(import.meta.dirname, "../dist"),
-			listen: "0",
 		});
 		await auth.setPassword(PW);
 		await new Promise<void>((ok) => server.listen(0, "127.0.0.1", ok));

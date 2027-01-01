@@ -7,6 +7,7 @@ StartLimitBurst=5
 [Service]
 WorkingDirectory=@APP@
 Environment="WEB_EDITOR_ROOT=@ROOT@"
+Environment="WEB_EDITOR_LISTEN=@LISTEN@"
 # nvm などの node は systemd の PATH にないため、絶対パスで指定する
 ExecStart="@NODE@" server/main.ts
 Restart=on-failure

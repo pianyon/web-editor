@@ -74,7 +74,6 @@ before(async () => {
 		root,
 		dataDir,
 		distDir: join(base, "dist"),
-		listen: "0",
 	});
 	await app.auth.setPassword(PW);
 	await new Promise<void>((ok) => app.server.listen(0, "127.0.0.1", ok));
@@ -122,6 +121,11 @@ test("ログインするとHttpOnlyのcookieが発行される", async () => {
 			cookie.split("=")[1],
 		),
 	);
+});
+
+test("ログイン前に大きなデータを受け付けない", async () => {
+	const r = await call("POST", "login", { password: "x".repeat(20_000) });
+	assert.equal(r.status, 413);
 });
 
 test("別オリジン（同一ホストの別ポートを含む）からの変更を拒否する", async () => {

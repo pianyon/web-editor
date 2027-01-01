@@ -14,6 +14,7 @@ import { Paths } from "./paths.ts";
 
 const COOKIE = "web_editor_session";
 const MAX_BODY = 14 * 1024 * 1024; // 2MBの本文がJSONのエスケープで膨らんでも収まる大きさ
+const MAX_LOGIN_BODY = 16 * 1024; // ログイン前は誰でも送れるため、小さく抑える
 const MIME: Record<string, string> = {
 	".html": "text/html; charset=utf-8",
 	".js": "text/javascript; charset=utf-8",
@@ -77,6 +78,7 @@ function requireSameOrigin(req: IncomingMessage) {
 
 async function readBody(
 	req: IncomingMessage,
+	limit = MAX_BODY,
 ): Promise<Record<string, unknown>> {
 	if (!/^application\/json\b/.test(req.headers["content-type"] ?? "")) {
 		throw new HttpError(415, "bad_type", "JSONで送信してください");
@@ -85,7 +87,7 @@ async function readBody(
 	let size = 0;
 	for await (const c of req) {
 		size += c.length;
-		if (size > MAX_BODY)
+		if (size > limit)
 			throw new HttpError(413, "too_large", "データが大きすぎます");
 		chunks.push(c);
 	}
@@ -101,7 +103,7 @@ async function readBody(
 }
 
 export async function createApp(
-	config: Config,
+	config: Omit<Config, "listen">,
 ): Promise<{ server: Server; auth: Auth }> {
 	const auth = new Auth(config.dataDir);
 	const files = new Files(
@@ -133,7 +135,7 @@ export async function createApp(
 		const q = (k: string) => url.searchParams.get(k) ?? "";
 		if (req.method !== "GET") requireSameOrigin(req);
 		if (route === "POST login") {
-			const token = await auth.login((await readBody(req)).password);
+			const token = await auth.login((await readBody(req, MAX_LOGIN_BODY)).password);
 			setCookie(req, res, token, SESSION_MS / 1000);
 			return { ok: true };
 		}
