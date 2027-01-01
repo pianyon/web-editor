@@ -27,8 +27,6 @@ npm ci
 npm run build
 ```
 
-非公開リポジトリのため、cloneには権限のあるGitHubアカウントでの認証が必要（`gh repo clone pianyon/web-editor` でもよい）。
-
 ### 2. パスワードを設定する
 
 ```sh
